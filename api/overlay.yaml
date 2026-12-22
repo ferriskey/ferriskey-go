@@ -1,0 +1,11 @@
+overlay: 1.0.0
+info:
+  title: FerrisKey Go SDK
+  version: 1.0.0
+actions:
+  - target: $.components.schemas.PolicyBodyBody
+    update:
+      x-go-type: json.RawMessage
+  - target: $.components.schemas.CredentialDataOverview
+    update:
+      x-go-type: json.RawMessage

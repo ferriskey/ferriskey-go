@@ -1,0 +1,37 @@
+package ferriskey
+
+type Permission string
+
+const (
+	CreateClient            Permission = "create_client"
+	DeleteUsers             Permission = "delete_users"
+	EvaluateAuthorization   Permission = "evaluate_authorization"
+	ManageAuthorization     Permission = "manage_authorization"
+	ManageClientScopes      Permission = "manage_client_scopes"
+	ManageClients           Permission = "manage_clients"
+	ManageEmailTemplates    Permission = "manage_email_templates"
+	ManageEvents            Permission = "manage_events"
+	ManageIdentityProviders Permission = "manage_identity_providers"
+	ManageOrganizations     Permission = "manage_organizations"
+	ManageRealm             Permission = "manage_realm"
+	ManageRoles             Permission = "manage_roles"
+	ManageUsers             Permission = "manage_users"
+	ManageWebhooks          Permission = "manage_webhooks"
+	QueryClientScopes       Permission = "query_client_scopes"
+	QueryClients            Permission = "query_clients"
+	QueryGroups             Permission = "query_groups"
+	QueryRealms             Permission = "query_realms"
+	QueryUsers              Permission = "query_users"
+	QueryWebhooks           Permission = "query_webhooks"
+	ViewAuthorization       Permission = "view_authorization"
+	ViewClientScopes        Permission = "view_client_scopes"
+	ViewClients             Permission = "view_clients"
+	ViewEmailTemplates      Permission = "view_email_templates"
+	ViewEvents              Permission = "view_events"
+	ViewIdentityProviders   Permission = "view_identity_providers"
+	ViewOrganizations       Permission = "view_organizations"
+	ViewRealm               Permission = "view_realm"
+	ViewRoles               Permission = "view_roles"
+	ViewUsers               Permission = "view_users"
+	ViewWebhooks            Permission = "view_webhooks"
+)

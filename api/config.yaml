@@ -1,0 +1,44 @@
+package: api
+output: api/models.gen.go
+generate:
+  models: true
+output-options:
+  name-normalizer: ToCamelCaseWithInitialisms
+  skip-prune: true
+  overlay:
+    path: api/overlay.yaml
+  type-mapping:
+    string:
+      formats:
+        uuid:
+          type: string
+        email:
+          type: string
+        binary:
+          type: string
+  exclude-schemas:
+    - ApiError
+    - RegistrationResponse
+    - SelectAccountResponse
+    - TokenResponse
+    - TokenUnauthorizedResponse
+    - Paginated_Client
+    - Paginated_ClientScope
+    - Paginated_CompassFlow
+    - Paginated_DeliverySummary
+    - Paginated_EmailTemplate
+    - Paginated_GroupListItem
+    - Paginated_GroupMemberDetail
+    - Paginated_IdentityProviderResponse
+    - Paginated_Organization
+    - Paginated_OrganizationMember
+    - Paginated_OwnSessionDto
+    - Paginated_PortalLayoutListItem
+    - Paginated_PortalTheme
+    - Paginated_ProviderResponse
+    - Paginated_Realm
+    - Paginated_Role
+    - Paginated_SecurityEvent
+    - Paginated_User
+    - Paginated_UserSessionDto
+    - Paginated_Webhook

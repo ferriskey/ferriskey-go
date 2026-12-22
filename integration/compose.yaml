@@ -1,0 +1,44 @@
+x-database: &database
+  DATABASE_HOST: db
+  DATABASE_NAME: ferriskey
+  DATABASE_USER: ferriskey
+  DATABASE_PASSWORD: ferriskey
+
+services:
+  db:
+    image: postgres:18.2
+    environment:
+      POSTGRES_DB: ferriskey
+      POSTGRES_USER: ferriskey
+      POSTGRES_PASSWORD: ferriskey
+    tmpfs:
+      - /var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ferriskey -d ferriskey"]
+      interval: 1s
+      retries: 60
+
+  migrations:
+    image: ghcr.io/ferriskey/ferriskey-api:${FERRISKEY_VERSION}
+    entrypoint: ["sqlx"]
+    command: ["migrate", "run", "--source", "/usr/local/src/ferriskey/migrations"]
+    environment:
+      DATABASE_URL: postgresql://ferriskey:ferriskey@db/ferriskey
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    image: ghcr.io/ferriskey/ferriskey-api:${FERRISKEY_VERSION}
+    environment:
+      <<: *database
+      ALLOWED_ORIGINS: http://localhost:5555
+      WEBAPP_URL: http://localhost:5555
+      ADMIN_USERNAME: admin
+      ADMIN_PASSWORD: integration-only
+      ADMIN_EMAIL: admin@example.com
+    ports:
+      - 127.0.0.1:33399:3333
+    depends_on:
+      migrations:
+        condition: service_completed_successfully
