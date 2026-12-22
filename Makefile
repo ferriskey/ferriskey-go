@@ -19,8 +19,8 @@ check:
 
 example:
 	$(COMPOSE) up -d
-	@trap : INT TERM; settings=$$(go run ./examples/backend/setup) && eval "$$settings" && go run ./examples/backend; status=$$?; $(COMPOSE) stop; exit $$status
+	@trap : INT TERM; settings=$$(go run ./examples/backend/setup) && eval "$$settings" && go run ./examples/backend; status=$$?; $(COMPOSE) stop -t 1; exit $$status
 
 test-integration:
 	$(COMPOSE) up -d
-	go test -tags integration -count=1 ./integration/... ./examples/...; status=$$?; $(COMPOSE) stop; exit $$status
+	go test -tags integration -count=1 ./integration/... ./examples/...; status=$$?; $(COMPOSE) stop -t 1; exit $$status
